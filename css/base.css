@@ -1,0 +1,770 @@
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+:root {
+  /* 15px at the browser default, still scales with the visitor's font size setting */
+  font-size: 93.75%;
+  --color-text: #1b1d1b;
+  --color-bg: #dbe0da;
+  --color-pin: #d8401f;
+  /* spacing: every step is the sum of the two before it */
+  --s-13: 13px;
+  --s-21: 21px;
+  --s-34: 34px;
+  --s-55: 55px;
+  --s-89: 89px;
+  --s-144: 144px;
+  --mincho: 'Zen Old Mincho', 'Hiragino Mincho ProN', serif;
+  --pin: 21px;
+  /* The room the links at the top take before the page is scrolled */
+  --bar: 144px;
+
+  @media (min-width: 45em) {
+    --bar: 91px;
+  }
+
+  @media (min-width: 72em) {
+    --bar: 64px;
+  }
+}
+
+html {
+  background: var(--color-bg);
+  /* Without the bounce at the ends of the page: it would pull the page away from under the links,
+     which take their colour from it */
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Page Loader */
+.js .loading::before,
+.js .loading::after {
+  content: '';
+  position: fixed;
+  z-index: 4000;
+}
+
+.js .loading::before {
+  inset: 0;
+  background: var(--color-bg);
+}
+
+.js .loading::after {
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 1px;
+  margin-left: -50px;
+  background: var(--color-text);
+  animation: loaderAnim 1.5s ease-in-out infinite alternate forwards;
+}
+
+/* A line that grows from the left and leaves to the right. Only transforms, so it keeps moving while the street is built */
+@keyframes loaderAnim {
+  0% {
+    transform: translateX(-50px) scaleX(0);
+  }
+
+  50% {
+    transform: translateX(0) scaleX(1);
+  }
+
+  100% {
+    transform: translateX(50px) scaleX(0);
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-pin);
+    outline-offset: 3px;
+  }
+}
+
+/* The page: any page would do */
+.page {
+  /* It stops with its end in the window, while .after scrolls by. --height comes from js/index.js */
+  position: sticky;
+  top: min(100lvh - var(--height, 100lvh), 0px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--bar) var(--s-21) var(--s-21);
+  /* The line boxes of the large vertical words are wider than the words */
+  overflow-x: clip;
+  background: var(--color-bg);
+}
+
+.frame {
+  /* Only the words stay, and the page goes by underneath. The difference to the colour of the page
+     is the colour of its text, and over a dark picture they turn light */
+  position: fixed;
+  z-index: 1;
+  color: #c0c3bf;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--s-21) var(--s-21) 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px var(--s-21);
+  align-items: center;
+  align-content: start;
+
+  a,
+  button {
+    pointer-events: auto;
+  }
+
+  a:focus-visible {
+    outline-color: currentcolor;
+  }
+
+  .frame__title {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  .frame__links,
+  .frame__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-21);
+  }
+
+  /* Next to the icon */
+  .frame__place {
+    grid-area: 1 / 2;
+    margin: 0;
+    padding-right: calc(var(--pin) + var(--s-13));
+    line-height: var(--pin);
+  }
+
+  .frame__now {
+    grid-area: 1 / 1;
+    justify-self: end;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: var(--pin);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+
+    span:first-child {
+      display: none;
+    }
+
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin: 0 2px 3px 9px;
+      border: solid currentcolor;
+      border-width: 0 1px 1px 0;
+      rotate: 45deg;
+    }
+
+    &:focus-visible {
+      outline: 2px solid;
+      outline-offset: 3px;
+    }
+  }
+
+  .frame__title,
+  .frame__links,
+  .frame__tags {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 45em) {
+    grid-template-columns: auto 1fr auto;
+    row-gap: 5px;
+
+    .frame__title {
+      grid-area: 1 / 1;
+    }
+
+    .frame__links {
+      grid-area: 2 / 1;
+    }
+
+    .frame__now {
+      grid-area: 1 / 2;
+
+      span:first-child {
+        display: inline;
+      }
+
+      span:last-child {
+        display: none;
+      }
+    }
+
+    .frame__place {
+      grid-area: 1 / 3;
+    }
+
+    .frame__tags {
+      grid-area: 2 / 2;
+    }
+  }
+
+  @media (min-width: 72em) {
+    grid-template-columns: auto auto auto 1fr auto;
+    column-gap: var(--s-55);
+
+    .frame__links {
+      grid-area: 1 / 2;
+    }
+
+    .frame__tags {
+      grid-area: 1 / 3;
+    }
+
+    .frame__now {
+      grid-area: 1 / 4;
+    }
+
+    .frame__place {
+      grid-area: 1 / 5;
+      /* Closer to the time than the links are to each other */
+      margin-left: calc(var(--s-34) * -1);
+    }
+  }
+}
+
+/* The dip behind the links, see js/Dip.js */
+.has-dip .frame {
+  /* In front of everything, whatever passes behind */
+  color: var(--color-text);
+  mix-blend-mode: normal;
+}
+
+.dip {
+  position: fixed;
+  inset: 0 0 auto;
+  overflow: hidden;
+  background: var(--color-bg);
+  will-change: opacity;
+}
+
+/* The further away, the paler */
+.dip__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(219 224 218) 22%, rgb(219 224 218 / 56%) 50%, rgb(219 224 218 / 0%));
+  will-change: opacity;
+}
+
+.dip__piece {
+  position: absolute;
+  top: 0;
+}
+
+.dip__slice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* No background: it would show as a hairline along the edges */
+  overflow: hidden;
+  will-change: transform;
+}
+
+.dip__slice > .dip__copy {
+  position: absolute;
+  max-width: none;
+  margin: 0;
+  place-self: start;
+}
+
+/* Other moments, under the time */
+.moments {
+  position: fixed;
+  inset: calc(var(--bar) - 5px) var(--s-21) auto auto;
+  width: 305px;
+  max-height: calc(100svh - var(--bar) - var(--s-13));
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--s-13) 0;
+  border: 0;
+  background: var(--color-text);
+  color: var(--color-bg);
+  list-style: none;
+
+  button {
+    width: 100%;
+    padding: 5px var(--s-21);
+    display: flex;
+    justify-content: space-between;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-current='true'] {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-pin);
+      outline-offset: -2px;
+    }
+  }
+
+  span {
+    /* The underline is for the name */
+    display: inline-block;
+    color: #a5ada6;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Out of the way of the cord */
+  @media (min-width: 72em) {
+    right: calc(var(--s-21) + var(--pin) + var(--s-13));
+  }
+}
+
+/* Japanese runs from top to bottom, its lines from right to left */
+.opening__name,
+.opening__what,
+.work__name,
+.about__words,
+.end__words {
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--mincho);
+}
+
+.opening {
+  /* What's left of the first screen under the frame */
+  height: calc(100svh - var(--bar) - var(--s-21));
+  min-height: 480px;
+  padding-top: var(--s-34);
+  display: grid;
+  grid-template: 1fr auto / 1fr auto auto;
+  gap: var(--s-34);
+
+  @media (max-width: 59.99em) {
+    grid-template: 1fr auto / 1fr auto;
+  }
+}
+
+.opening__name {
+  --size: min((100svh - 150px) / 4.05, 19vw);
+  grid-area: 1 / 3 / 3 / 4;
+  align-self: end;
+  /* Clear of the icon and of the edge */
+  margin-right: clamp(0px, 9vw, 233px);
+  font-size: var(--size);
+  line-height: 1;
+
+  @media (max-width: 59.99em) {
+    --size: min((100svh - 270px) / 4.05, 36vw);
+    grid-area: 1 / 2 / 3 / 3;
+    margin-right: 0;
+  }
+}
+
+.opening__what {
+  grid-area: 1 / 2 / 2 / 3;
+  padding-top: 0.4em;
+  font-size: clamp(21px, 2vw, 34px);
+  line-height: 1.4;
+
+  @media (max-width: 59.99em) {
+    grid-area: 1 / 1 / 2 / 2;
+    justify-self: start;
+  }
+}
+
+.opening__text {
+  grid-area: 2 / 1 / 3 / 2;
+  max-width: 21em;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.works {
+  display: grid;
+  gap: var(--s-89) var(--s-21);
+  padding-top: calc(var(--s-144) + var(--s-89));
+
+  @media (min-width: 45em) {
+    grid-template-columns: repeat(12, 1fr);
+    row-gap: 0;
+  }
+}
+
+/* The picture, its name on the right the way a scroll carries it, a few words below */
+.work {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-13);
+  align-content: start;
+
+  &:hover {
+    text-decoration: none;
+
+    .work__text {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.work__name {
+  font-size: clamp(21px, 1.9vw, 34px);
+  line-height: 1;
+}
+
+.work__text {
+  max-width: 24em;
+  text-wrap: pretty;
+}
+
+@media (min-width: 45em) {
+  .work--1 {
+    grid-area: 1 / 1 / 2 / 6;
+  }
+
+  .work--2 {
+    grid-area: 1 / 9 / 2 / 12;
+    margin-top: 34vw;
+  }
+
+  .work--3 {
+    grid-area: 2 / 3 / 3 / 6;
+    margin-top: var(--s-144);
+  }
+
+  .work--4 {
+    grid-area: 2 / 7 / 4 / 12;
+    margin-top: calc(var(--s-144) + var(--s-89));
+  }
+
+  .work--5 {
+    grid-area: 3 / 1 / 4 / 5;
+    margin-top: calc(var(--s-144) + var(--s-55));
+  }
+
+  .work--6 {
+    grid-area: 4 / 5 / 5 / 8;
+    margin-top: var(--s-144);
+  }
+}
+
+.about {
+  display: grid;
+  gap: var(--s-55) var(--s-21);
+  padding: calc(var(--s-144) + var(--s-89)) 0;
+
+  @media (min-width: 45em) {
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
+  }
+}
+
+.about__words {
+  justify-self: end;
+  font-size: clamp(34px, 4.4vw, 76px);
+  line-height: 1.6;
+
+  @media (max-width: 44.99em) {
+    margin-right: var(--s-34);
+  }
+
+  @media (min-width: 45em) {
+    grid-area: 1 / 7 / 2 / 12;
+  }
+}
+
+.about__text {
+  max-width: 27em;
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+
+    & + p {
+      margin-top: 1.5em;
+    }
+  }
+
+  @media (min-width: 45em) {
+    grid-area: 1 / 1 / 2 / 6;
+  }
+}
+
+.end {
+  /* The last screen is all its own: that's where the page is again after the blind has been shut */
+  min-height: calc(100svh - var(--bar) - var(--s-21));
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--s-34);
+}
+
+.end__words {
+  order: 1;
+  margin-right: clamp(0px, 9vw, 233px);
+  font-size: min(12svh, 15vw);
+  line-height: 1;
+}
+
+.end__text {
+  margin: 0;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Scrolls the last words out of the window: with the space under the page, as tall as the window */
+.empty {
+  height: calc(100vh - var(--s-21));
+  height: calc(100lvh - var(--s-21));
+}
+
+.has-dip .empty {
+  height: calc(100vh - var(--s-21) + var(--dip, 0px));
+  height: calc(100lvh - var(--s-21) + var(--dip, 0px));
+}
+
+/* The way of the cord */
+.after {
+  height: 110vh;
+  height: 110svh;
+}
+
+/* The window */
+.view {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#6d7f98, #a99c98 40%, #4b3b30 62%, #2a2522);
+}
+
+.view[hidden] {
+  display: none;
+}
+
+.view__outside {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+
+  &.is-drawn {
+    opacity: 1;
+  }
+}
+
+.blind {
+  position: absolute;
+  inset: 0;
+  /* The light outside, from js/index.js */
+  --outside: 255 214 176;
+  /* Thin slats of cypress, dark with age */
+  --wood: repeating-linear-gradient(91deg, rgb(40 22 10 / 16%) 0 2px, transparent 2px 9px, rgb(255 226 180 / 7%) 9px 12px, transparent 12px 23px);
+  perspective: 1900px;
+  user-select: none;
+}
+
+.blind__cords {
+  position: absolute;
+  inset: 0;
+
+  /* Two cords carry the slats, one near each side */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 13%;
+    width: 2px;
+    background: #4a3b2c;
+  }
+
+  &::after {
+    left: auto;
+    right: 13%;
+  }
+}
+
+.blind__stack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--wood), repeating-linear-gradient(#8d6640 0 1px, #4d3521 1px 2px);
+}
+
+.slat {
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* The back covers the front whenever it faces the room, see js/Blind.js */
+.slat__front,
+.slat__back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.slat__front {
+  background: var(--color-bg);
+}
+
+.slat__strip {
+  position: absolute;
+
+  .page {
+    position: static;
+  }
+}
+
+/* Turned to the window: the light outside on the far edge, the shade of the room on the near one */
+.slat__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(var(--outside) / 62%), rgb(96 92 84 / 25%) 45%, rgb(30 27 22 / 60%));
+  opacity: 0;
+}
+
+.slat__back {
+  transform: rotateX(180deg);
+  background: var(--wood), linear-gradient(#5b3f28, #8d6640 65%, rgb(var(--outside)) 130%);
+}
+
+/* The location icon, and the cord it hangs on once it has turned over */
+.pull {
+  position: fixed;
+  z-index: 1;
+  top: var(--s-21);
+  right: var(--s-21);
+  width: var(--pin);
+  height: var(--pin);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+
+  /* More to hold on to than what's drawn */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--s-13) * -1.3);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-pin);
+    outline-offset: 5px;
+    border-radius: 5px;
+  }
+
+  &.is-held {
+    cursor: grabbing;
+  }
+}
+
+.pull__icon {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.2, 1);
+  pointer-events: none;
+
+  path {
+    fill: var(--color-pin);
+  }
+
+  circle {
+    fill: var(--color-bg);
+    transform-origin: 12px 9px;
+    transition: transform 0.4s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+
+.pull__cord {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 3px);
+  width: 1px;
+  height: 100vh;
+  margin-left: -0.5px;
+  background: var(--color-pin);
+  transform: translateY(calc((var(--s-21) + 4px) * -1));
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.is-handle {
+  .pull__icon {
+    transform: rotate(180deg);
+
+    circle {
+      transform: scale(0);
+    }
+  }
+
+  .pull__cord {
+    transform: none;
+    transition-delay: 0.1s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .loading::after {
+    animation: none;
+  }
+
+  .pull__icon,
+  .pull__icon circle,
+  .pull__cord {
+    transition: none;
+  }
+}

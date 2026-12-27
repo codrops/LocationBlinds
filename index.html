@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Location Blinds | Codrops</title>
+  <meta name="description" content="A location icon turns into the handle of a cord. Pull it down and the portfolio opens like a wooden blind, with a street in Kyoto outside, in its real light and weather." />
+  <link rel="canonical" href="https://tympanus.net/Demos/LocationBlinds/" />
+  <meta name="theme-color" content="#dbe0da" />
+  <!-- Social preview: absolute URLs, image 1200x630 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Codrops" />
+  <meta property="og:title" content="Location Blinds | Codrops" />
+  <meta property="og:description" content="A location icon turns into the handle of a cord. Pull it down and the portfolio opens like a wooden blind, with a street in Kyoto outside, in its real light and weather." />
+  <meta property="og:url" content="https://tympanus.net/Demos/LocationBlinds/" />
+  <meta property="og:image" content="https://tympanus.net/Demos/LocationBlinds/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A portfolio cut into the slats of a wooden blind, with a street in Kyoto behind it" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@codrops" />
+  <meta name="twitter:title" content="Location Blinds | Codrops" />
+  <meta name="twitter:description" content="A location icon turns into the handle of a cord. Pull it down and the portfolio opens like a wooden blind, with a street in Kyoto outside, in its real light and weather." />
+  <meta name="twitter:image" content="https://tympanus.net/Demos/LocationBlinds/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A portfolio cut into the slats of a wooden blind, with a street in Kyoto behind it" />
+  <link rel="icon" type="image/svg+xml" href="https://tympanus.net/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="https://tympanus.net/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&family=Zen+Old+Mincho:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="css/lenis.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Added on the live server only, leave commented out in the repo -->
+  <!--script src="//tympanus.net/codrops/adpacks/analytics.js"></script-->
+</head>
+
+<body class="loading">
+  <ul class="moments" id="moments" popover data-lenis-prevent aria-label="When to look outside">
+    <li><button type="button">Right now</button></li>
+    <li><button type="button" data-at="03-05T07:30" data-weather="fog">Foggy morning</button></li>
+    <li><button type="button" data-at="04-05T17:15" data-weather="fair">Cherry blossom</button></li>
+    <li><button type="button" data-at="06-16T20:00" data-weather="rain">Rainy evening</button></li>
+    <li><button type="button" data-at="07-16T19:45" data-weather="fair">Gion festival</button></li>
+    <li><button type="button" data-at="08-03T15:00" data-weather="clear">Hot afternoon</button></li>
+    <li><button type="button" data-at="09-12T17:00" data-weather="storm">Autumn storm</button></li>
+    <li><button type="button" data-at="11-14T16:40" data-weather="fair">Sunset</button></li>
+    <li><button type="button" data-at="11-23T15:30" data-weather="fair">Red maples</button></li>
+    <li><button type="button" data-at="01-01T00:10" data-weather="fair">New Year's night</button></li>
+    <li><button type="button" data-at="01-18T17:20" data-weather="snow">Snow at dusk</button></li>
+  </ul>
+
+  <main class="page">
+    <!-- data-fixed: stays where it is while the page scrolls, on the slats too -->
+    <header class="frame" data-fixed>
+      <h1 class="frame__title">Location Blinds</h1>
+      <nav class="frame__links" aria-label="Demo links">
+        <a href="https://tympanus.net/codrops/hub/">All demos</a>
+        <a href="https://github.com/codrops/LocationBlinds">GitHub</a>
+      </nav>
+      <nav class="frame__tags" aria-label="Tags">
+        <a href="https://tympanus.net/codrops/hub/tag/icon/">#icon</a>
+        <a href="https://tympanus.net/codrops/hub/tag/3d/">#3d</a>
+        <a href="https://tympanus.net/codrops/hub/tag/webgl/">#webgl</a>
+        <a href="https://tympanus.net/codrops/hub/tag/glsl/">#glsl</a>
+      </nav>
+      <button class="frame__now" type="button" popovertarget="moments"></button>
+      <p class="frame__place">Kyoto, Japan</p>
+    </header>
+
+    <section class="opening">
+      <p class="opening__name" lang="ja">北村奈央</p>
+      <p class="opening__what" lang="ja">本、包み、器。</p>
+      <p class="opening__text">Nao Kitamura is a graphic designer in Kyoto, working on books, packaging and tableware.</p>
+    </section>
+
+    <section class="works" aria-label="Work">
+      <a class="work work--1" href="#">
+        <img src="img/minazuki.svg" alt="Wrapping paper in pale green with a white triangle of rice cake and red beans" width="600" height="800" />
+        <span class="work__name" lang="ja">水無月</span>
+        <span class="work__text">Minazuki. Box and wrapping paper for Okuda Confectionery, Kyoto. Offset, three colours. 2026</span>
+      </a>
+      <a class="work work--2" href="#">
+        <img src="img/paper.svg" alt="Dark blue book cover with fourteen white lines, each one bending further than the one above" width="600" height="800" />
+        <span class="work__name" lang="ja">紙の重さ</span>
+        <span class="work__text">The Weight of Paper. Sample book for Hirose Paper, 14 stocks from 40 to 310 gsm. 2026</span>
+      </a>
+      <a class="work work--3" href="#">
+        <img src="img/greens.svg" alt="Orange paper bag printed with three white radishes" width="800" height="800" />
+        <span class="work__name" lang="ja">八百屋</span>
+        <span class="work__text">Yaoya. Paper bags for a greengrocer in Demachi. Three sizes, four prints a year. 2025</span>
+      </a>
+      <a class="work work--4" href="#">
+        <img src="img/rain.svg" alt="Blue-grey poster with white vertical lines of different lengths" width="600" height="800" />
+        <span class="work__name" lang="ja">雨音</span>
+        <span class="work__text">Sound of Rain. Posters for the June concerts at Kubota Hall. Silkscreen, B2, series of four. 2025</span>
+      </a>
+      <a class="work work--5" href="#">
+        <img src="img/steam.svg" alt="Card with a dark bowl and three lines of steam" width="800" height="800" />
+        <span class="work__name" lang="ja">湯気</span>
+        <span class="work__text">Steam. Rice bowls with the potter Kaito Morishima, and the box they come in. Stoneware, 12 cm. 2024</span>
+      </a>
+      <a class="work work--6" href="#">
+        <img src="img/alleys.svg" alt="Map of narrow houses with the alleys between them" width="600" height="800" />
+        <span class="work__name" lang="ja">路地</span>
+        <span class="work__text">Alleys. Folding map of 86 alleys between Sanjo and Shijo. Self-published, second printing. 2023</span>
+      </a>
+    </section>
+
+    <section class="about">
+      <p class="about__words" lang="ja">京都で本や包みの<br />デザインをしています。</p>
+      <div class="about__text">
+        <p>I studied graphic design in Kyoto and worked for a book publisher in Osaka for six years. In 2018 I opened my own studio near Sanjo.</p>
+        <p>My clients are mostly shops, publishers and paper companies. I also teach book design one day a week. I'm taking on new projects from April 2027.</p>
+      </div>
+    </section>
+
+    <footer class="end">
+      <p class="end__words" lang="ja">お問い合わせ</p>
+      <p class="end__text"><a href="#">Email</a>, <a href="#">Instagram</a><br />2F, Teramachi Sanjo, Kyoto<br />Visits by appointment, Tuesday to Friday</p>
+    </footer>
+    <!-- Lets everything scroll out of the window, only the links stay -->
+    <div class="empty"></div>
+  </main>
+  <!-- Scrolling on from there opens the blind -->
+  <div class="after"></div>
+
+  <!-- What's behind the page, and the page as a blind in front of it -->
+  <div class="view" aria-hidden="true" hidden>
+    <canvas class="view__outside"></canvas>
+    <div class="blind" inert></div>
+  </div>
+
+  <div class="pull" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Shut" aria-label="Open the blind to see Kyoto, Japan">
+    <span class="pull__cord"></span>
+    <svg class="pull__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 23.4C11 21.4 3.6 14.6 3.6 9A8.4 8.4 0 0 1 20.4 9C20.4 14.6 13 21.4 12 23.4Z" />
+      <circle cx="12" cy="9" r="3.1" />
+    </svg>
+  </div>
+
+  <script src="js/lenis.min.js"></script>
+  <script type="module" src="js/index.js"></script>
+  <!-- Added on the live server only, leave commented out in the repo -->
+  <!--script src="https://tympanus.net/codrops/adpacks/cda_sponsor.js"></script-->
+</body>
+
+</html>
